@@ -1,6 +1,6 @@
 // Shaped like GET {arcsiShowsBaseURL}/all_schedule (DEV, verified 2026-10-13):
 // - `day` is 1 (Monday) .. 7 (Sunday)
-// - `week` is 0-indexed: 0..3 = A..D of the 4-week cycle
+// - `week` is 0-indexed: 0..3 of the 4-week cycle (letters are display only, see getWeekLetter)
 // - `items` is a single embedded episode object, or `[]` when the show has no episode (verified 2026-10-14)
 // DEV seeds every show with week [0,1,2,3], so this fixture is the only data
 // that exercises per-week filtering until real data diversifies.
@@ -38,25 +38,25 @@ export const scheduleWeeks = [
   // picking "on air" by day/time alone without a week filter returns the wrong one
   makeShow({
     id: 9002,
-    name: 'Week A Show',
+    name: 'Week 0 Show',
     archive_lahmastore_base_url: 'week-a-show',
     day: 2,
     start: '20:00:00',
     end: '21:00:00',
     frequency: 1,
     week: [0],
-    items: makeItem({ id: 90021, name: 'Week A Episode', number: 3 })
+    items: makeItem({ id: 90021, name: 'Week 0 Episode', number: 3 })
   }),
   makeShow({
     id: 9003,
-    name: 'Week B Show',
+    name: 'Week 1 Show',
     archive_lahmastore_base_url: 'week-b-show',
     day: 2,
     start: '20:00:00',
     end: '21:00:00',
     frequency: 1,
     week: [1],
-    items: makeItem({ id: 90031, name: 'Week B Episode', number: 7 })
+    items: makeItem({ id: 90031, name: 'Week 1 Episode', number: 7 })
   }),
 
   // 9004 + 9005: complementary biweekly pair sharing Wednesday 19:00
@@ -83,11 +83,11 @@ export const scheduleWeeks = [
     items: makeItem({ id: 90051, name: 'Biweekly Even Episode', number: 21 })
   }),
 
-  // 9006 (Sunday, week C) -> 9007 (Monday, week D): week rollover boundary
-  // (index = ISO week % 4: Sun 2026-10-18 is W42 = C, Mon 2026-10-19 is W43 = D)
+  // 9006 (Sunday, week 2) -> 9007 (Monday, week 3): week rollover boundary
+  // (index = ISO week % 4: Sun 2026-10-18 is W42 = 2, Mon 2026-10-19 is W43 = 3)
   makeShow({
     id: 9006,
-    name: 'Sunday Night Week C Show',
+    name: 'Sunday Night Week 2 Show',
     archive_lahmastore_base_url: 'sunday-night-week-c-show',
     day: 7,
     start: '22:00:00',
@@ -98,7 +98,7 @@ export const scheduleWeeks = [
   }),
   makeShow({
     id: 9007,
-    name: 'Monday Morning Week D Show',
+    name: 'Monday Morning Week 3 Show',
     archive_lahmastore_base_url: 'monday-morning-week-d-show',
     day: 1,
     start: '08:00:00',
@@ -123,10 +123,10 @@ export const scheduleWeeks = [
 
   showWithoutItems,
 
-  // inactive: matches week A but must stay hidden by the existing active/off-air filter
+  // inactive: matches week 0 but must stay hidden by the existing active/off-air filter
   makeShow({
     id: 9010,
-    name: 'Inactive Week A Show',
+    name: 'Inactive Week 0 Show',
     archive_lahmastore_base_url: 'inactive-week-a-show',
     day: 6,
     start: '16:00:00',

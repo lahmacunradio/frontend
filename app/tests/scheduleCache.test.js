@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 
 import { ERROR, LOADING, needsFetch, weekIndexesToRefresh } from '../plugins/scheduleCache.js'
 
-// 2026-10-19 = W43 -> 3 (D), 2026-10-26 = W44 -> 0 (A)
+// 2026-10-19 = W43 -> 3, 2026-10-26 = W44 -> 0
 const W43_MONDAY = '2026-10-19'
 const W44_MONDAY = '2026-10-26'
 
@@ -55,7 +55,7 @@ describe('weekIndexesToRefresh', () => {
     assert.deepEqual(weekIndexesToRefresh({ 1: [] }, { 1: LOADING, 3: LOADING }, W43_MONDAY), [])
   })
 
-  // 2026-W53 and 2027-W01 are both index 1 (B)
+  // 2026-W53 and 2027-W01 are both index 1
   test('W53 and the next W01 map to the same entry', () => {
     assert.deepEqual(weekIndexesToRefresh({ 1: [] }, {}, '2027-01-04'), [1])
   })
