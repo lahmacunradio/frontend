@@ -6,19 +6,21 @@ import { scheduleBaseline } from './fixtures/scheduleBaseline.js'
 import { scheduleWeeks } from './fixtures/scheduleWeeks.js'
 import { withFixedNow } from './helpers/fixedClock.js'
 
-// Index = ISO week % 4: W41 (10-05) B, W42 (10-12) C, W43 (10-19) D, W44 (10-26) A
+// Index = ISO week % 4: W41 (10-05) 1, W42 (10-12) 2, W43 (10-19) 3, W44 (10-26) 0
 // Budapest is UTC+2 until 2026-10-25 03:00, UTC+1 after
 const weekAt = iso => getCurrentWeekIndex(new Date(iso))
 const ids = shows => shows.map(show => show.id)
 const groupedIds = groups => groups.map(ids)
 
 describe('getWeekLetter', () => {
-  test('maps week index 0..3 to A..D', () => {
-    assert.deepEqual([0, 1, 2, 3].map(getWeekLetter), ['A', 'B', 'C', 'D'])
+  test('maps week index 1, 2, 3, 0 to A, B, C, D', () => {
+    assert.deepEqual([1, 2, 3, 0].map(getWeekLetter), ['A', 'B', 'C', 'D'])
   })
 
-  test('W43 2026 is D', () => {
-    assert.equal(getWeekLetter(getWeekIndex('2026-10-19')), 'D')
+  test('ISO week 1 is A', () => {
+    assert.equal(getWeekLetter(getWeekIndex('2027-01-04')), 'A') // 2027-W01
+    assert.equal(getWeekLetter(getWeekIndex('2026-11-30')), 'A') // W49
+    assert.equal(getWeekLetter(getWeekIndex('2026-10-19')), 'C') // W43
   })
 })
 
@@ -32,7 +34,7 @@ describe('getWeekIndex', () => {
     assert.equal(getWeekIndex('2026-10-26'), 0) // W44
   })
 
-  test('53-week year: W53 and the next W01 are both B, like arcsi', () => {
+  test('53-week year: W53 and the next W01 are both index 1, like arcsi', () => {
     assert.equal(getWeekIndex('2026-12-21'), 0) // W52
     assert.equal(getWeekIndex('2026-12-28'), 1) // W53
     assert.equal(getWeekIndex('2027-01-03'), 1) // W53, Sunday
@@ -96,7 +98,7 @@ describe('filterShowsForWeek', () => {
     assert.deepEqual(ids(scheduleWeeks), before)
   })
 
-  test('Sunday -> Monday rollover swaps week C for week D shows', () => {
+  test('Sunday -> Monday rollover swaps week 2 for week 3 shows', () => {
     const sunday = ids(filterShowsForWeek(scheduleWeeks, weekAt('2026-10-18T21:30:00Z')))
     const monday = ids(filterShowsForWeek(scheduleWeeks, weekAt('2026-10-18T22:30:00Z')))
 

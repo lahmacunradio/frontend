@@ -7,7 +7,7 @@ import { makeShow } from './fixtures/factories.js'
 import { scheduleWeeks } from './fixtures/scheduleWeeks.js'
 import { withFixedNow } from './helpers/fixedClock.js'
 
-// Index = ISO week % 4: W40 (09-28) A, W41 (10-05) B
+// Index = ISO week % 4: W40 (09-28) 0, W41 (10-05) 1
 
 // Same steps as RadioPlayer.vue's checkNowPlaying time fallback
 const showOnAirAt = (iso, shows = scheduleWeeks) => withFixedNow(iso, () => {
@@ -19,19 +19,19 @@ const day = (...slots) => slots.map(([start, end], i) => makeShow({ id: i + 1, s
 
 describe('findShowOnAir with the week filter', () => {
   test('two shows in the same slot: only the current week\'s one is on air', () => {
-    assert.equal(showOnAirAt('2026-09-29T18:30:00Z').id, 9002) // Tue 20:30, week A
-    assert.equal(showOnAirAt('2026-10-06T18:30:00Z').id, 9003) // Tue 20:30, week B
+    assert.equal(showOnAirAt('2026-09-29T18:30:00Z').id, 9002) // Tue 20:30, week 0
+    assert.equal(showOnAirAt('2026-10-06T18:30:00Z').id, 9003) // Tue 20:30, week 1
   })
 
   test('without the week filter, the slot always resolves to the same show (the bug step 5 fixes)', () => {
     const unfiltered = iso => withFixedNow(iso, () => findShowOnAir(groupShowsByDay(scheduleWeeks)[0], getCurrentTimeHourCET()))
-    assert.equal(unfiltered('2026-09-29T18:30:00Z').id, 9002) // week A
-    assert.equal(unfiltered('2026-10-06T18:30:00Z').id, 9002) // week B, still 9002
+    assert.equal(unfiltered('2026-09-29T18:30:00Z').id, 9002) // week 0
+    assert.equal(unfiltered('2026-10-06T18:30:00Z').id, 9002) // week 1, still 9002
   })
 
   test('complementary biweekly pair alternates by week', () => {
-    assert.equal(showOnAirAt('2026-09-30T17:30:00Z').id, 9005) // Wed 19:30, week A
-    assert.equal(showOnAirAt('2026-10-07T17:30:00Z').id, 9004) // Wed 19:30, week B
+    assert.equal(showOnAirAt('2026-09-30T17:30:00Z').id, 9005) // Wed 19:30, week 0
+    assert.equal(showOnAirAt('2026-10-07T17:30:00Z').id, 9004) // Wed 19:30, week 1
   })
 })
 

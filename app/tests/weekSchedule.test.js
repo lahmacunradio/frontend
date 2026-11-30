@@ -7,7 +7,7 @@ import { scheduleBaseline } from './fixtures/scheduleBaseline.js'
 import { scheduleWeeks } from './fixtures/scheduleWeeks.js'
 import { withFixedNow } from './helpers/fixedClock.js'
 
-// Index = ISO week % 4: W40 (09-28) A, W41 (10-05) B, W42 (10-12) C, W43 (10-19) D
+// Index = ISO week % 4: W40 (09-28) 0, W41 (10-05) 1, W42 (10-12) 2, W43 (10-19) 3
 // Budapest is UTC+2 until 2026-10-25 03:00, UTC+1 after
 const ids = day => day.shows.map(show => show.id)
 const build = (isoDate, shows = scheduleWeeks) => buildWeekSchedule(shows, isoDate)
@@ -27,13 +27,13 @@ describe('buildWeekSchedule', () => {
   })
 
   test('every day of the page uses the page\'s rotation week', () => {
-    assert.deepEqual(build('2026-10-19').days.map(ids), [[9007, 9001], [], [9004], [9008], [], [], []]) // D
-    assert.deepEqual(build('2026-10-12').days.map(ids), [[9001], [], [9005], [9008], [9009], [], [9006]]) // C
+    assert.deepEqual(build('2026-10-19').days.map(ids), [[9007, 9001], [], [9004], [9008], [], [], []]) // index 3
+    assert.deepEqual(build('2026-10-12').days.map(ids), [[9001], [], [9005], [9008], [9009], [], [9006]]) // index 2
   })
 
   test('same slot, different weeks: only that week\'s show', () => {
-    assert.deepEqual(ids(build('2026-09-29').days[1]), [9002]) // Tue, week A
-    assert.deepEqual(ids(build('2026-10-06').days[1]), [9003]) // Tue, week B
+    assert.deepEqual(ids(build('2026-09-29').days[1]), [9002]) // Tue, week 0
+    assert.deepEqual(ids(build('2026-10-06').days[1]), [9003]) // Tue, week 1
   })
 
   test('a week across New Year: ISO week 53 of 2026', () => {
@@ -57,7 +57,7 @@ describe('buildWeekSchedule', () => {
   })
 
   test('hides inactive, off-air and never-scheduled shows', () => {
-    const listed = build('2026-09-28').days.flatMap(ids) // week A
+    const listed = build('2026-09-28').days.flatMap(ids) // week 0
 
     assert.ok(!listed.includes(9010), 'inactive')
     assert.ok(!listed.includes(9011), 'week: []')

@@ -37,7 +37,7 @@ Method and computed names are the stable reference; line numbers drift.
   - Proposed fix (not built): when Monday and Sunday fall in different calendar years, show both: "Week 53 · 2026/27". Covers every week that crosses New Year, not only W53 (e.g. 2027-12-27 – 2028-01-02 → "Week 52 · 2027/28"). Week number stays ISO, so it still matches arcsi and the mobile app.
   - Not an option: "Week 52 · 2026 / Week 1 · 2027" — those are other weeks.
   - Next W53 after 2026: 2032.
-- **53-week years repeat a rotation week.** Rotation week = ISO week % 4, the same formula arcsi and the playout use. 2026-W53 and 2027-W01 are both B, so every show shifts by one week for 2027 compared to a continuous A-B-C-D cycle. Copied as-is so the site matches what airs; asked the admins whether it's intended.
+- **53-week years repeat a rotation week.** Rotation week = ISO week % 4, the same formula arcsi and the playout use. 2026-W53 and 2027-W01 are both A, so every show shifts by one week for 2027 compared to a continuous A-B-C-D cycle. Copied as-is so the site matches what airs; asked the admins whether it's intended.
 - **Sunday's late show loses "On Air" at midnight.** The current week moves on to the new Monday, so a Sunday 23:00–01:00 show that is still on air sits in the previous week. Visible only after paging back.
 - **Same show name on two consecutive days, crossing midnight:** after midnight both entries are marked "On Air" (yesterday's, which is running, and today's later one). The marker matches by name and doesn't check the time of day.
 - **Shows with `day: 0` are never listed.** PROD has one (show 219). Both the schedule page and `groupShowsByDay` only know `1` (Monday) .. `7` (Sunday). Meaning asked to the admins.

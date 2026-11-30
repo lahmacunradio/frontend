@@ -93,7 +93,7 @@ describe('groupShowsByDay', () => {
   test('ignores the week field: week filtering must happen before grouping', () => {
     const groups = withFixedNow(TUESDAY_NOON, () => groupShowsByDay(scheduleWeeks))
 
-    // 9002 is week A only, 9003 week B only, same Tuesday 20:00 slot: both show up today
+    // 9002 is week 0 only, 9003 week 1 only, same Tuesday 20:00 slot: both show up today
     assert.deepEqual(ids(groups)[0], [9002, 9003])
   })
 })
