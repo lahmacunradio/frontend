@@ -205,7 +205,7 @@ export default {
       if (!this.showObject?.description) {
         return ''
       }
-      return this.truncate(this.showObject?.description, 150)
+      return this.truncate(this.stripHTMLTags(this.showObject?.description), 150)
     },
     episodeTags() {
       if (!this.showObject.tags) {
