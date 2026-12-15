@@ -210,7 +210,7 @@ export default {
       if (!this.arcsiEpisode?.description) {
         return `Aired on ${this.airDate}`
       }
-      return this.truncate(this.arcsiEpisode?.description, 150)
+      return this.truncate(this.stripHTMLTags(this.arcsiEpisode?.description), 150)
     },
     arcsiEpisodesList() {
       if (this.arcsiShow && this.arcsiShow.items?.length) {

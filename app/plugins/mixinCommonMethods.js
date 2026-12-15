@@ -109,7 +109,8 @@ export function convertHourMinuteSecond (value) {
 
 export function stripHTMLTags (htmlString) {
   if (!htmlString) { return false }
-  return decode(htmlString.replace(/(<([^>]+)>)/gi, ''))
+  // swap html tags for spaces
+  return decode(htmlString.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
 }
 
 export function getLanguageGraph (type) {
